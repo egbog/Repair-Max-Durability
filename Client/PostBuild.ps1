@@ -9,7 +9,7 @@ $scriptDir = $PSScriptRoot
 $sourceFilesRelease = @("$AssemblyName.dll")
 $sourceFilesDebug = @("$AssemblyName.dll", "$AssemblyName.pdb", "$AssemblyName.dll.mdb")
 $activeSourceFiles
-$sptInstallPath = "C:\Games\SPT 4.0.0"
+$sptInstallPath = "E:\games\SPT 5"
 $sptClientModsPath = Join-Path $sptInstallPath "BepInEx\plugins"
 $pdb2mdb = Join-Path $scriptDir "pdb2mdb.exe"
 
@@ -20,20 +20,6 @@ switch ($Configuration) {
     'Debug'   { 
 		$activeSourceFiles = $sourceFilesDebug
 		$modOutput = Join-Path $scriptDir "bin\Debug\$Framework"
-	
-		if (!($DebugType -ceq "Full")){
-			Write-Host("DebugType not set to Full, unable to generate mdb.")
-			break
-		}
-		
-		$dllPath = Join-Path $modOutput $sourceFilesDebug[0]
-		
-		# Convert pdb to mdb
-		Write-Host "Running pdb2mdb on $dllPath..."
-		& $pdb2mdb $dllPath
-		
-		Write-Host "Created *.mdb file using pdb2mdb"
-		Write-Host "----------------------------------------------------------------------------------------------------"
 	}
     'Release' { 
 		$modOutput = Join-Path $scriptDir "bin\Release\$Framework"

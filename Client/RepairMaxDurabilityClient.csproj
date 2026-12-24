@@ -1,10 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
 	<AssemblyName>RepairMaxDurabilityClient</AssemblyName>
     <Description></Description>
-    <Version>2.2.1</Version>
+    <Version>2.3.0</Version>
 	<RootNamespace>_RepairMaxDurability</RootNamespace>
 	<LangVersion>latest</LangVersion>
     <RunPostBuildEvent>Always</RunPostBuildEvent>
@@ -13,13 +13,13 @@
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
-	<DebugType>Full</DebugType>
+	<DebugType>Portable</DebugType>
 	<Optimize>false</Optimize>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Source-Debug|AnyCPU'">
     <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
-    <DebugType>Full</DebugType>
+    <DebugType>Portable</DebugType>
     <Optimize>false</Optimize>
   </PropertyGroup>
 
@@ -27,30 +27,10 @@
     <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
   </PropertyGroup>
   
-  <ItemGroup>
-	<PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
-    <PackageReference Include="BepInEx.Core" Version="5.*" />
-    <PackageReference Include="BepInEx.PluginInfoProps" Version="1.*" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-  </ItemGroup>
-  
-  <!-- Allow go to declaration using project source instead of decompiled source -->
-  <ItemGroup Condition="'$(Configuration)'=='Source-Debug'">
-    <ProjectReference Include="..\..\Decompiled-SPT4.1.16\Assembly-CSharp\Assembly-CSharp.csproj" />
-  </ItemGroup>
-  
   <ItemGroup Condition="'$(Configuration)'!='Source-Debug'">
-    <Reference Include="Assembly-CSharp" />
-  </ItemGroup>
-  
-  <ItemGroup>
-    <Reference Include="Comfort" />
-    <Reference Include="UnityEngine" />
-	<Reference Include="UnityEngine.CoreModule" />
-	<Reference Include="UnityEngine.UI" />
-	<Reference Include="ItemComponent.Types" />
-	<Reference Include="spt-reflection" />
-	<Reference Include="spt-common" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP"  Version="6.0.0-be.*" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="EscapeFromTushonka.GameLibs"  Version="1.3.5.1-*" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="SPTushonka.Modules"  Version="5.0.0-pre.*" IncludeAssets="compile" PrivateAssets="all" />
   </ItemGroup>
   
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">

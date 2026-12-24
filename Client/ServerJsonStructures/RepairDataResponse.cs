@@ -1,35 +1,43 @@
 ﻿using System.Collections.Generic;
-using EFT;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace _RepairMaxDurability.ServerJsonStructures;
 
+public class ServerResponse<T> {
+    [JsonPropertyName("err")]
+    public int Err { get; set; }
+    [JsonPropertyName("errmsg")]
+    public string ErrorMessage { get; set; }
+    [JsonPropertyName("data")]
+    public T Data { get; set; }
+}
+
 public class ItemEventData {
-    [JsonProperty("warnings")]
+    [JsonPropertyName("warnings")]
     public List<Warning> Warnings { get; set; }
-    [JsonProperty("profileChanges")]
+    [JsonPropertyName("profileChanges")]
     public Dictionary<string, ProfileChange> ProfileChanges { get; set; }
 }
 
 public class ProfileChange {
-    [JsonProperty("items")]
+    [JsonPropertyName("items")]
     public ItemChanges Items { get; set; }
 }
 
 public class ItemChanges {
-    [JsonProperty("change")]
+    [JsonPropertyName("change")]
     public List<Items> Change { get; set; } // ← reuse your existing item POCO
 }
 
 public class Warning {
-    [JsonProperty("errmsg")]
+    [JsonPropertyName("errmsg")]
     public string ErrorMessage { get; set; }
 }
 
 public record Items {
-    [JsonProperty("_id")]
-    public MongoID Id { get; set; }
-    [JsonProperty("upd")]
+    [JsonPropertyName("_id")]
+    public string Id { get; set; }
+    [JsonPropertyName("upd")]
     public Upd Upd { get; set; }
 }
 

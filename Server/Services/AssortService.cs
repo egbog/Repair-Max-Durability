@@ -27,7 +27,7 @@ public class AssortService(
 
         foreach (TraderStruct assortConfig in config.Traders.Where(assortConfig => assortConfig.Enabled)) {
             // fetch trader
-            KeyValuePair<MongoId, Trader> traderEntry = tradersTable.FirstOrDefault(x => x.Value.Base.Nickname == assortConfig.Name);
+            KeyValuePair<MongoId, Trader> traderEntry = tradersTable.FirstOrDefault(x => string.Equals(x.Value.Base.Nickname, assortConfig.Name, StringComparison.OrdinalIgnoreCase));
             
             // TODO: we should do a config verification when starting server and avoid this exception
             if (traderEntry.Value == null) {

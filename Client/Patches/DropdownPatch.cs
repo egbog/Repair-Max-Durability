@@ -1,24 +1,28 @@
-﻿using System;
-using EFT.UI;
-using SPT.Reflection.Patching;
-using System.Collections.Generic;
+﻿using EFT.UI;
 using System.Linq;
 using System.Reflection;
 using EFT.InventoryLogic;
 using EFT.Repairing;
+using SPTushonka.Reflection.Patching;
 
 namespace _RepairMaxDurability.Patches;
 
 public class ShowRepairWindowPatch : ModulePatch {
     protected override MethodBase GetTargetMethod() {
-        return typeof(RepairController).GetMethod("GetSuitableRepairersCollections", BindingFlags.Instance | BindingFlags.Public, null,
-                                                  [typeof(Item)], null);
+        return typeof(DefaultRepairStrategy).GetConstructor([typeof(Item), typeof(RepairController)]);
     }
 
     [PatchPostfix]
-    public static void Postfix(ref IEnumerable<RepairKitsCollection> __result) {
-        // this was way more complicated than it needed to be...
-        __result = [.. __result.Where(x => x.RepairerId != Plugin.KitId)];
+    public static void Postfix(DefaultRepairStrategy __instance) {
+        var collections = __instance.RepairKitsCollections;
+        for (int i = collections.Count - 1; i >= 0; i--) {
+            if (collections[i].RepairerId == Plugin.KitId) {
+                collections.RemoveAt(i);
+            }
+        }
+
+        // the constructor may have already selected our kit
+		__instance.CurrentRepairer = __instance.Repairers.FirstOrDefault();
     }
 }
 

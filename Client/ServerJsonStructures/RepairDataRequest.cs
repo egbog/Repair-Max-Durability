@@ -1,23 +1,22 @@
 ﻿using System.Collections.Generic;
-using EFT;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace _RepairMaxDurability.ServerJsonStructures;
 
 public class ItemEventRequest {
-    [JsonProperty("data")]
+    [JsonPropertyName("data")]
     public List<RepairAction> Data { get; set; }
-    [JsonProperty("tm")]
+    [JsonPropertyName("tm")]
     public long Tm { get; set; }
-    [JsonProperty("reload")]
+    [JsonPropertyName("reload")]
     public int Reload { get; set; }
 }
 
 public class RepairAction {
-    [JsonProperty("Action")]
+    [JsonPropertyName("Action")]
     public string Action { get; set; } = "MaxDuraRepair";
-    [JsonProperty("item")]
-    public MongoID Item { get; set; } // weapon id
-    [JsonProperty("kit")]
-    public MongoID Kit { get; set; } // kit id
+    [JsonPropertyName("item")]
+    public string Item { get; set; } // weapon id
+    [JsonPropertyName("kit")]
+    public string Kit { get; set; } // kit id
 }

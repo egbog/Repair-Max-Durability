@@ -6,12 +6,12 @@ using EFT.Communications;
 using EFT.InventoryLogic;
 using EFT.UI;
 using EFT.UI.DragAndDrop;
-using SPT.Reflection.Patching;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using EFT;
+using SPTushonka.Reflection.Patching;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -40,7 +40,8 @@ public class RepairMaxDurabilityPatch : ModulePatch {
 
         // make sure the item being dragged is the repair kit
         // only repair Weapon types
-        if (dragItemContext.Item.TemplateId != Plugin.KitId || ItemViewFactory.GetItemType(targetItem.GetType()) != EItemType.Weapon) {
+        if (dragItemContext.Item.TemplateId                         != Plugin.KitId ||
+            ItemViewFactory.GetItemType(targetItem.GetIl2CppType()) != EItemType.Weapon) {
             return true;
         }
 
@@ -83,16 +84,16 @@ public class RepairMaxDurabilityPatch : ModulePatch {
 
         try {
             // get data back from server
-            JsonResponse<ItemEventData>? response =
-                RequestHandler.SendRequest<JsonResponse<ItemEventData>?>("/client/game/profile/items/moving", request);
+            ServerResponse<ItemEventData>? response =
+                RequestHandler.SendRequest<ServerResponse<ItemEventData>?>("/client/game/profile/items/moving", request);
 
             // aggregate any warnings and throw exception
-            if (response?.data.Warnings?.Count > 0) {
-                throw new Exception(string.Join(Environment.NewLine, response.data.Warnings.Select(w => w.ErrorMessage)));
+            if (response?.Data.Warnings?.Count > 0) {
+                throw new Exception(string.Join(Environment.NewLine, response.Data.Warnings.Select(w => w.ErrorMessage)));
             }
 
             // there's exactly one profileChanges entry (your session)
-            List<Items>? changed = response?.data.ProfileChanges.Values.First().Items.Change;
+            List<Items>? changed = response?.Data.ProfileChanges.Values.First().Items.Change;
 
             // set durability and repair kit resource
             ResponseHandler.UpdateValues(changed, repairableComponent, dragItemContext.Item);
@@ -107,7 +108,7 @@ public class RepairMaxDurabilityPatch : ModulePatch {
             NotificationManager.DisplayMessageNotification("Repair failed: Server error",
                                                            ENotificationDurationType.Default,
                                                            ENotificationIconType.Alert);
-            Plugin.Log.LogError(ex);
+            Plugin.LOG.LogError(ex);
         }
 
         // whether repair fails or completes
